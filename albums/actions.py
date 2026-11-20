@@ -6,6 +6,10 @@ from albums.repository import (
     get_albums_by_artist as getAlbumByArtist,
 )
 
+from songs.actions import (
+    add_new_song as addNewSongFromActions,
+)
+
 def albumsActions():
     print("\n::::::What do you want to do?::::::")
     print()
@@ -59,6 +63,14 @@ def add_new_album(id_artist: int | None = None):
         print()
         print("What do you want to do next?")
         print(f"1. Add song to this album: {album["album_name"]}")
+        action = input("\nChoose one option: ")
+        
+        if action == "1":
+            addNewSongFromActions(
+                id_artist=id_artist,
+                id_album=int(album["album_id"])
+            )
+        
     else:
         print(f"state: {album}")
     
