@@ -5,13 +5,18 @@ artist_actions = ArtistActions(ArtistRepository)
 
 def artis_menu():
     artist_id = None
-    related_text = "relate to artist {artist_id}" if artist_id != None else ""
     while True:
         print("\n::::: ARTIST MENU :::::")
         print("1. Return to main menu.")
         print("2. Add Artist.")
-        print(f"3. Add album. {related_text}")
-        print(f"4. Add song. {related_text}")
+        print("3. Delete Artist.")
+        print("4. List all Artist.")
+        print("5. List Artist by Id.")
+        print("6. Update Artist by Id")
+        
+        if artist_id is not None:
+            print(f"7. Add album.")
+            print(f"8. Add song.")
         
         option = input("\nSelect one option: ").strip()
         
@@ -19,15 +24,25 @@ def artis_menu():
             return
         
         elif option == "2":
-            # artist_id = artist_actions.add_new_artist()
-            print("jejeje")
+            artist_id = artist_actions.add_new_artist()
 
         elif option == "3":
-            # add_new_album(artist_id)
-            print("other")
-            
+            artist_actions.delete()
+        
         elif option == "4":
-            print("Show song menu")
+            artist_actions.get_artists()
+            
+        elif option == "5":
+            artist_actions.get_artist_by_id()
+            
+        elif option == "6":
+            artist_actions.update_artist()
+            
+        elif option == "7" and artist_id is not None:
+            print("Add Album with Id related")
+            
+        elif option == "8" and artist_id is not None:
+            print("Add Song with Id related")
             
         else:
             print("invalid option")

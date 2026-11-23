@@ -53,14 +53,14 @@ class ArtistActions():
         id_artist = input("Insert your artist's ID: ").strip()
         if id_artist == "":
             raise RuntimeError("ID not provided")
-        status, artist = self.song_repository.get_artist_by_id(id_artist)
+        status, artist = self.artist_repository.get_artist_by_id(id_artist)
         
         if status:
             print("::: Your Artist selected is :::")
-            print(f"ID: {status["id"]}")
-            print(f"Name: {status["Name"]}")
-            print(f"Age: {status["Age"]}")
-            print(f"Country: {status["Country"]}")
+            print(f"ID: {artist["id"]}")
+            print(f"Name: {artist["name"]}")
+            print(f"Age: {artist["age"]}")
+            print(f"Country: {artist["country"]}")
             print(":::::")
         else:
             print(f"An error has happened: {artist}")
@@ -69,21 +69,21 @@ class ArtistActions():
         artist_id = input("Insert your artist's ID: ").strip()
         if id == "":
             raise RuntimeError("ID not provided")
-        status, message = self.song_repository.get_artist_by_id(int(artist_id))
+        status, artist = self.artist_repository.get_artist_by_id(int(artist_id))
         
-        print(f"Your status action is {status} with message: {message}")
+        print(f"Your record {artist["name"]} has beed deleted")
             
     def update_artist(self):
-        id_artist = input("Insert artist's Id").strip()
-        artist_new_name = input("New Artist name")
-        artist_new_age = input("New Artist age")
-        artist_new_country = input("New Artist country")
+        id_artist = input("Insert artist's Id: ").strip()
+        artist_new_name = input("New Artist name: ")
+        artist_new_age = input("New Artist age: ")
+        artist_new_country = input("New Artist country: ")
         
-        status, message = self.song_repository.update_artist(
-            id_artist,
-            artist_new_name,
-            artist_new_age,
-            artist_new_country
+        status, message = self.artist_repository.update_artist(
+            artist_id=id_artist,
+            new_name=artist_new_name,
+            new_age=artist_new_age,
+            new_country=artist_new_country
         )
         
         print(f"Your action is: {message}")

@@ -76,8 +76,8 @@ class ArtistRepository():
         
     def update_artist(
         artist_id: int,
-        new_age: int | None = None,
         new_name: str | None = None,
+        new_age: int | None = None,
         new_country: str | None = None,
     ) -> tuple[bool, str]:
         try:
@@ -87,11 +87,11 @@ class ArtistRepository():
                 if artist is None:
                     return False, "There's no artist with that ID"
                 
-                if new_age is not None:
+                if new_age is not None and new_age != "":
                     artist.age = new_age
-                if new_name is not None:
+                if new_name is not None and new_name != "":
                     artist.name = new_name
-                if new_country is not None:
+                if new_country is not None and new_country != "":
                     artist.country = new_country
                 
                 return True, "Record updated successfully" 
