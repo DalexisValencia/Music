@@ -75,7 +75,7 @@ class SongActions():
         status, song = self.song_repository.get_songs_by_id(id_song)
 
         if status:
-            print("::: Your Album selected is :::")
+            print("::: Your song selected is :::")
             print(f"ID: {song["id"]}")
             print(f"Title: {song["title"]}")
             print(f"Artist: {song["id_artist"]}")

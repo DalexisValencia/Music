@@ -1,4 +1,7 @@
-from artists.artist_actions import add_new_artist
+from artists.artist_repository import ArtistRepository
+from artists.artist_actions import ArtistActions
+
+artist_actions = ArtistActions(ArtistRepository)
 
 def artis_menu():
     artist_id = None
@@ -16,7 +19,8 @@ def artis_menu():
             return
         
         elif option == "2":
-            artist_id = add_new_artist()
+            # artist_id = artist_actions.add_new_artist()
+            print("jejeje")
 
         elif option == "3":
             # add_new_album(artist_id)

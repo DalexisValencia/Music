@@ -5,10 +5,6 @@ from artists.repository import (
     delete_artist
 )
 
-from albums.actions import (
-    add_new_album as addNewAlbumFromActions,
-)
-
 from songs.songs_actions import (
     add_new_song as addNewSongFromActions,
 )
@@ -40,16 +36,7 @@ def artistsActions():
     else:
         raise RuntimeError("Invalid option")
         
-def get_all_artists():
-    artists = getArtistFromDB()
-    
-    for artist in artists:
-        print(f"ID: {artist["id"]}")
-        print(f"Name: {artist["name"]}")
-        print(f"Age: {artist["age"]}")
-        print(f"Country: {artist["country"]}")
-        print(f"Created at: {artist["created_at"]}")
-        print("-" * 40)
+
     
 def add_new_artist():
     artist_name = input("Insert your artist's name: ").strip()
@@ -105,7 +92,8 @@ def delete_artist_by_id():
         print(f"ERROR: {message}")
 
 def add_new_album(id_artist: int):
-    addNewAlbumFromActions(id_artist=id_artist)
+    # addNewAlbumFromActions(id_artist=id_artist)
+    print("add_new_album")
 
 def add_new_song(id_artist: int):
     print(id_artist)
