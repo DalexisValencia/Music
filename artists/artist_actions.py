@@ -69,9 +69,9 @@ class ArtistActions():
         artist_id = input("Insert your artist's ID: ").strip()
         if id == "":
             raise RuntimeError("ID not provided")
-        status, artist = self.artist_repository.get_artist_by_id(int(artist_id))
+        status, artist = self.artist_repository.delete(int(artist_id))
         
-        print(f"Your record {artist["name"]} has beed deleted")
+        print(f"Your record has beed deleted")
             
     def update_artist(self):
         id_artist = input("Insert artist's Id: ").strip()

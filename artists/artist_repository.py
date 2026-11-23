@@ -22,13 +22,13 @@ class ArtistRepository():
         except SQLAlchemyError as error:
             return False, f"Database Error: {error}"
     
-    def get_artists() -> tuple[bool, str]:
+    def get_artists() -> tuple[bool, str | tuple[dict]]:
             try:
                 with SessionLocal.begin() as session:
                     statement = select(Artist)
                     
                     artists = session.scalars(statement).all()
-                    return [
+                    return True, [
                         {
                             "id": artist.id,
                             "name": artist.name,
