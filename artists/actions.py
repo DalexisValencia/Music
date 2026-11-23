@@ -1,5 +1,3 @@
-from menus.main_menu import mainMenu
-
 from artists.repository import (
     get_all_artists as getArtistFromDB,
     create_artist,
@@ -11,7 +9,7 @@ from albums.actions import (
     add_new_album as addNewAlbumFromActions,
 )
 
-from songs.actions import (
+from songs.songs_actions import (
     add_new_song as addNewSongFromActions,
 )
 
