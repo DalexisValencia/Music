@@ -30,6 +30,7 @@ class ArtistActions():
                 f"Your Album {artist["artist_name"]} has been created successfully with id {artist["artist_id"]}!"
             )
             print()
+            return artist["artist_id"]
             
     def get_artists(self):
         status, artists = self.artist_repository.get_artists()

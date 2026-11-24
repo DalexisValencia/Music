@@ -16,10 +16,10 @@ class AlbumActions():
             artist_id = input("Insert your album's artist: ").strip()
             if artist_id == "":
                 raise RuntimeError("Insert your album's artist is mandatory")
-        
+  
         status, album = self.album_repository.create(
             name=album_name,
-            artist_id=artist_id
+            id_artist=artist_id
         )
         
         if status == False:

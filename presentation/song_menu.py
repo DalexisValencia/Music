@@ -1,5 +1,5 @@
 from songs.song_repository import SongRepository
-from songs.songs_actions import SongActions
+from songs.song_actions import SongActions
 
 actions = SongActions(SongRepository)
 

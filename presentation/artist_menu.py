@@ -1,10 +1,17 @@
 from artists.artist_repository import ArtistRepository
 from artists.artist_actions import ArtistActions
+from albums.album_actions import AlbumActions
+from albums.album_repository import AlbumRepository
+from songs.song_repository import SongRepository
+from songs.song_actions import SongActions
 
 artist_actions = ArtistActions(ArtistRepository)
 
 def artis_menu():
     artist_id = None
+    album_actions= None
+    song_actions = None
+
     while True:
         print("\n::::: ARTIST MENU :::::")
         print("1. Return to main menu.")
@@ -39,10 +46,20 @@ def artis_menu():
             artist_actions.update_artist()
             
         elif option == "7" and artist_id is not None:
-            print("Add Album with Id related")
+            if album_actions is None:
+                album_actions = AlbumActions(AlbumRepository)
+            
+                album_actions.add_new_album(
+                    id_artist=int(artist_id)
+                )
             
         elif option == "8" and artist_id is not None:
-            print("Add Song with Id related")
+            if song_actions is None:
+                song_actions = SongActions(SongRepository)
+                
+                song_actions.add_new_song(
+                    id_artist=int(artist_id)
+                )
             
         else:
             print("invalid option")
