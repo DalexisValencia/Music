@@ -3,7 +3,7 @@ from artists.artist_service import ArtistService
 from albums.album_service import AlbumService
 from albums.album_repository import AlbumRepository
 from songs.song_repository import SongRepository
-from songs.song_actions import SongActions
+from songs.song_service import SongService
 
 artist_actions = ArtistService(ArtistRepository)
 
@@ -55,7 +55,7 @@ def artis_menu():
             
         elif option == "8" and artist_id is not None:
             if song_actions is None:
-                song_actions = SongActions(SongRepository)
+                song_actions = SongService(SongRepository)
                 
                 song_actions.add_new_song(
                     id_artist=int(artist_id)

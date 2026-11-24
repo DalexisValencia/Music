@@ -28,7 +28,7 @@ class ArtistService():
         
         if not status:
             raise ValueError(
-                f"An error has happened adding your Album"
+                f"An error has happened listing your Album"
             )
         else:
             return artists
