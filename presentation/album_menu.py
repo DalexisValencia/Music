@@ -1,7 +1,7 @@
 from albums.album_repository import AlbumRepository
-from albums.album_actions import AlbumActions
+from albums.album_service import AlbumService
 
-album_actions = AlbumActions(AlbumRepository)
+album_actions = AlbumService(AlbumRepository)
 
 def album_menu():
     while True:
@@ -19,19 +19,93 @@ def album_menu():
             return
         
         elif option == "2":
-            album_actions.add_new_album()
+            add_new_album()
 
         elif option == "3":
-            album_actions.delete_album()
+            delete_album()
             
         elif option == "4":
-            album_actions.get_albums()
+            get_albumms()
         
         elif option == "5":
-            album_actions.get_album_by_id()
+            get_album_by_id()
         
         elif option == "6":
-            album_actions.get_album_by_artist_id()
+            get_album_by_artist()
             
         else:
             print("invalid option")
+            
+def add_new_album(id_artist: int | None = None):
+    album_name = input("Insert your album's name: ").strip()
+            
+    if album_name == "":
+        raise ValueError("Insert your song's title is mandatory")
+    
+    artist_id = id_artist
+    if id_artist is None:
+        artist_id = input("Insert your album's artist: ").strip()
+        if artist_id == "":
+            raise ValueError("Insert your album's artist is mandatory")
+        
+    album = album_actions.add_new_album(
+        id_artist=id_artist,
+        name=album_name
+    )
+    
+    print(f"A new Album with ID: {album["album_id"]} has been added")
+    
+def delete_album():
+    album_id = int(input("Insert your album ID: ").strip())
+    if album_id == "":
+        raise ValueError("ID not provided")
+    message = album_actions.delete_album()
+    print(message)
+
+def get_albumms():
+    albums = album_actions.get_albums()
+   
+    print("::: Your Albums are :::")
+    print()    
+    for album in albums:
+        print(":::::")
+        print(f"Id: {album["id"]}")
+        print(f"Name: {album["name"]}")
+        print(f"Artist Name: {album["artist_name"]}")
+        print(":::::")
+        print("")
+
+def get_album_by_id():
+    album_id = int(input("Insert your album ID: ").strip())
+    if album_id == "":
+        raise ValueError("ID not provided")
+    
+    album = album_actions.get_album_by_id(album_id=album_id)
+    
+    if album:
+        print("::: Your Album selected is :::")
+        print(f"Album id {album["id"]}")
+        print(f"Album Name {album["name"]}")
+        print(f"Album Name {album["artist_id"]}")
+        print("::::::::::::::")
+        
+def get_album_by_artist():
+    artist_id = input("Insert your artist ID: ").strip()
+    if artist_id == "":
+        raise ValueError("Insert a valid id")
+    albums = album_actions.get_album_by_artist_id(int(artist_id))
+    
+    print("::: Your Album selected is :::")
+    if len(albums) == 0:
+        print()
+        print("There are no records.")    
+    elif album:
+        for album in albums:
+            print()
+            print(f"Album ID: {album["album_id"]}")
+            print(f"Album Name: {album["album_name"]}")
+            print(f"Artist Name: {album["artist_name"]}")
+            print(f"Artist Age: {album["artist_age"]}")
+            print("::::::::::::::")
+    
+    

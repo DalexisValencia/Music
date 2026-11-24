@@ -21,13 +21,11 @@ class Songs(Base):
     )
     
     id_artist: Mapped[int] = mapped_column(
-        # ForeignKey(artist.id),
-        Integer,
+        ForeignKey("artists.id"),
     )
     
     id_album: Mapped[int] = mapped_column(
-        # ForeignKey(album.id),
-        Integer,
+        ForeignKey("albums.id"),
     )
     
     url: Mapped[str] = mapped_column(

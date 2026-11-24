@@ -1,4 +1,4 @@
-from sqlalchemy import Integer, String
+from sqlalchemy import ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 from database.base import Base
 
@@ -17,6 +17,6 @@ class Albums(Base):
     )
     
     artist_id: Mapped[int] = mapped_column(
-        Integer,
+        ForeignKey("artists.id"),
         nullable=False
     )
