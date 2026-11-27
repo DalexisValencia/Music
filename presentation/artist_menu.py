@@ -1,16 +1,12 @@
 from artists.artist_repository import ArtistRepository
 from artists.artist_service import ArtistService
-from albums.album_service import AlbumService
-from albums.album_repository import AlbumRepository
-from songs.song_repository import SongRepository
-from songs.song_service import SongService
+from presentation.album_menu import add_new_album;
+from presentation.song_menu import add_song;
 
 artist_actions = ArtistService(ArtistRepository)
 
 def artis_menu():
     artist_id = None
-    album_actions= None
-    song_actions = None
 
     while True:
         print("\n::::: ARTIST MENU :::::")
@@ -46,20 +42,14 @@ def artis_menu():
             update_artist()
             
         elif option == "7" and artist_id is not None:
-            if album_actions is None:
-                album_actions = AlbumService(AlbumRepository)
-            
-                album_actions.add_new_album(
-                    id_artist=int(artist_id)
-                )
+            add_new_album(
+                id_artist=int(artist_id)
+            )
             
         elif option == "8" and artist_id is not None:
-            if song_actions is None:
-                song_actions = SongService(SongRepository)
-                
-                song_actions.add_new_song(
-                    id_artist=int(artist_id)
-                )
+            add_song(
+                id_artist=int(artist_id)
+            )
             
         else:
             print("invalid option")
