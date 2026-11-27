@@ -1,5 +1,7 @@
+from repository_protocol import SongProtocol
+
 class SongService():
-    def __init__(self, song_repository):
+    def __init__(self, song_repository: SongProtocol):
         self.song_repository = song_repository
 
     def add_new_song(self, 

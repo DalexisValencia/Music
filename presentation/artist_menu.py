@@ -3,7 +3,10 @@ from artists.artist_service import ArtistService
 from presentation.album_menu import add_new_album;
 from presentation.song_menu import add_song;
 
-artist_actions = ArtistService(ArtistRepository)
+artist_repository = ArtistRepository()
+artist_service = ArtistService(
+    artist_repository=artist_repository
+)
 
 def artis_menu():
     artist_id = None
@@ -67,7 +70,7 @@ def add_artist():
     if artist_country == "":
         raise ValueError("Your artist's country is mandatory")
     
-    artist = artist_actions.add_new_artist(
+    artist = artist_service.add_new_artist(
         name=artist_name,
         age=int(artist_age),
         country=artist_country
@@ -80,14 +83,14 @@ def delete_artist():
     if not artist_id:
         raise ValueError("ID not provided")
     
-    message = artist_actions.delete(
+    message = artist_service.delete(
         artist_id=int(artist_id)
     )
     
     print(message)
 
 def get_artists():
-    artists = artist_actions.get_artists()
+    artists = artist_service.get_artists()
     
     print("::: Your Songs are :::")
     print()
@@ -106,7 +109,7 @@ def get_artist_by_id():
     if id_artist == "":
         raise ValueError("ID not provided")
     
-    artist = artist_actions.get_artist_by_id(id_artist)
+    artist = artist_service.get_artist_by_id(id_artist)
     
     if artist:
         print("::: Your Artist selected is :::")
@@ -122,7 +125,7 @@ def update_artist():
     artist_new_age = input("New Artist age: ")
     artist_new_country = input("New Artist country: ")
     
-    status, message = artist_actions.update_artist(
+    status, message = artist_service.update_artist(
         artist_id=id_artist,
         name=artist_new_name,
         age=artist_new_age,

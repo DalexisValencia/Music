@@ -1,5 +1,7 @@
+from repository_protocol import ArtistProtocol
+
 class ArtistService():
-    def __init__(self, artist_repository):
+    def __init__(self, artist_repository: ArtistProtocol):
        self.artist_repository = artist_repository
 
     def add_new_artist(self, name: str, age: int, country: str):

@@ -12,23 +12,23 @@ class SongRepository():
         id_album: int,
         url: str
     ) -> tuple[bool, str]:
-        with SessionLocal.begin() as session:
-            song = Songs(
-                title=title,
-                id_artist=id_artist,
-                id_album=id_album,
-                url=url
-            )
-            
-            try: 
+        try: 
+            with SessionLocal.begin() as session:
+                song = Songs(
+                    title=title,
+                    id_artist=id_artist,
+                    id_album=id_album,
+                    url=url
+                )
+                
                 session.add(song)
                 session.flush()
                 return True, {
                     "song_id": song.id,
                     "song_name": song.title,
                 }
-            except SQLAlchemyError as error:
-                return False, f"Database Error: {error}"
+        except SQLAlchemyError as error:
+            return False, f"Database Error: {error}"
     
     def get_songs() -> tuple[bool, str | tuple[dict]]:
         try:

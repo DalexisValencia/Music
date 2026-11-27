@@ -1,7 +1,10 @@
 from albums.album_repository import AlbumRepository
 from albums.album_service import AlbumService
 
-album_actions = AlbumService(AlbumRepository)
+album_repository = AlbumRepository()
+album_service = AlbumService(
+    album_repository=album_repository
+)
 
 def album_menu():
     while True:
@@ -48,7 +51,7 @@ def add_new_album(id_artist: int | None = None):
         if artist_id == "":
             raise ValueError("Insert your album's artist is mandatory")
         
-    album = album_actions.add_new_album(
+    album = album_service.add_new_album(
         id_artist=id_artist,
         name=album_name
     )
@@ -59,11 +62,11 @@ def delete_album():
     album_id = int(input("Insert your album ID: ").strip())
     if album_id == "":
         raise ValueError("ID not provided")
-    message = album_actions.delete_album()
+    message = album_service.delete_album()
     print(message)
 
 def get_albumms():
-    albums = album_actions.get_albums()
+    albums = album_service.get_albums()
    
     print("::: Your Albums are :::")
     print()    
@@ -80,7 +83,7 @@ def get_album_by_id():
     if album_id == "":
         raise ValueError("ID not provided")
     
-    album = album_actions.get_album_by_id(album_id=album_id)
+    album = album_service.get_album_by_id(album_id=album_id)
     
     if album:
         print("::: Your Album selected is :::")
@@ -93,7 +96,7 @@ def get_album_by_artist():
     artist_id = input("Insert your artist ID: ").strip()
     if artist_id == "":
         raise ValueError("Insert a valid id")
-    albums = album_actions.get_album_by_artist_id(int(artist_id))
+    albums = album_service.get_album_by_artist_id(int(artist_id))
     
     print("::: Your Album selected is :::")
     if len(albums) == 0:

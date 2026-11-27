@@ -5,7 +5,7 @@ from albums.models import Albums
 from artists.models import Artist
 
 class AlbumRepository():
-    def create( name: str, id_artist: int | None = None):
+    def create( name: str, id_artist: int | None = None) -> tuple[bool, str]:
         try:    
             with SessionLocal.begin() as session:
                 album = Albums(

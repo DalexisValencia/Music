@@ -1,7 +1,10 @@
 from songs.song_repository import SongRepository
 from songs.song_service import SongService
 
-actions = SongService(SongRepository)
+song_repository = SongRepository()
+song_service = SongService(
+    song_repository=song_repository
+)
 
 def song_menu():
     while True:
@@ -57,7 +60,7 @@ def add_song(id_artist: int | None = None, id_album: int | None = None):
     if song_url == "":
         raise ValueError("Insert your song's url id mandatory")
     
-    song = actions.add_new_song(
+    song = song_service.add_new_song(
         id_artist=id_artist,
         id_album=id_album,
         title=song_title,
@@ -72,11 +75,11 @@ def delete_song():
     if song_id == "":
         raise ValueError("ID not provided")
     
-    message = actions.delete_song(song_id = song_id)
+    message = song_service.delete_song(song_id = song_id)
     print(message)
     
 def get_songs():
-    songs = actions.get_songs()
+    songs = song_service.get_songs()
     if len(songs) == 0:
         print()
         print("There are no records.") 
@@ -97,7 +100,7 @@ def get_song_by_id():
     song_id = int(input("Insert your song ID: ").strip())
     if song_id == "":
         raise ValueError("Please, Insert a id")
-    song = actions.get_song_by_id(song_id=song_id)
+    song = song_service.get_song_by_id(song_id=song_id)
     if len(song) == 0:
         print()
         print("There are no records.") 
@@ -114,7 +117,7 @@ def get_songs_by_artist():
     artist_id = input("Insert your artist ID: ").strip()
     if artist_id == "":
         raise RuntimeError("Insert a valid id")
-    songs = actions.get_songs_by_artist(artist_id=int(artist_id))
+    songs = song_service.get_songs_by_artist(artist_id=int(artist_id))
     if len(songs) == 0:
         print()
         print("There are no records.") 

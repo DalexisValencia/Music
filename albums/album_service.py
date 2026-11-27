@@ -1,5 +1,7 @@
+from repository_protocol import AlbumProtocol
+
 class AlbumService():
-    def __init__(self, album_repository):
+    def __init__(self, album_repository: AlbumProtocol):
         self.album_repository = album_repository
         
     def add_new_album(
@@ -46,10 +48,9 @@ class AlbumService():
             return album
             
     def get_album_by_artist_id(self, artist_id: int):
-        id_artist = input("Insert your artist ID: ").strip()
         if not artist_id:
-            raise RuntimeError("Insert a valid id")
-        status, albums = self.album_repository.get_album_by_artist(int(id_artist))
+            raise ValueError("Insert a valid id")
+        status, albums = self.album_repository.get_album_by_artist(int(artist_id))
         
         if not status:
             raise RuntimeError(f"An error has happened listing your Albums")

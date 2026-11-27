@@ -1,0 +1,46 @@
+from typing import Protocol
+
+class ArtistProtocol(Protocol):
+    def create(self, name: str, age: int, country: str) -> tuple[bool, str]:
+        ...
+    
+    def get_artists(self) -> tuple[bool, str | tuple[dict]]:
+        ...
+    
+    def get_artist_by_id(self, id_artist: int) -> tuple[bool, str | dict]:
+        ...
+    
+    def delete(self, id_artist: int) -> tuple[bool, str | dict]:
+        ...
+
+class AlbumProtocol(Protocol):
+    def create(self, name: str, id_artist: int ) -> tuple[bool, str]:
+        ...
+        
+    def get_albums(self) -> tuple[bool, str | tuple[dict]]:
+        ...
+    
+    def get_album_by_id(self, album_id: int) -> tuple[bool, str | dict]:
+        ...
+    
+    def delete(self, album_id: int ) -> tuple[bool, str | dict]:
+        ...
+    
+    def get_album_by_artist(self, artist_id: int ) -> tuple[bool, str | tuple[dict]]:
+        ...
+
+class SongProtocol(Protocol):
+    def create( self, title: str, id_artist: int, id_album: int, url: str  ) -> tuple[bool, str]:
+        ...
+    
+    def get_songs( self ) -> tuple[bool, str | tuple[dict]]:
+        ...
+    
+    def get_songs_by_id( self, id_song: int ) -> tuple[bool, str | dict]:
+        ...
+    
+    def delete( self, id_song ) -> tuple[bool, str]:
+        ...
+        
+    def get_songs_by_artist( self, artist_id: int ) -> tuple[bool, str | tuple[dict]]:
+        ...
